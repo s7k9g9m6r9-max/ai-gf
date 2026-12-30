@@ -27,3 +27,4 @@ Alternativ die Dateien auf einen HTTPS-Host laden (z. B. GitHub Pages oder Netli
 Backend mit Authentifizierung, Datenbank und privaten Datei-Uploads aufsetzen. API-Schlüssel ausschließlich serverseitig speichern. Für Bild-/Videogenerierung einen Anbieter auswählen, der Referenzbilder und Character Consistency unterstützt. Vor Produktivbetrieb Datenschutz, Altersprüfung, Einwilligungen, Löschkonzept, Moderation und Anbieterbedingungen prüfen.
 
 **Datenschutzhinweis:** Dieser Prototyp speichert Charakterdaten, Referenzbilder und Chatverlauf in `localStorage` des verwendeten Browsers. Es gibt keine Übertragung an einen Server. Löschen der Browserdaten entfernt diese lokalen Inhalte. Nicht für sensible oder fremde Fotos verwenden.
+AI GF Deployment
