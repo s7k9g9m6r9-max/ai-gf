@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11101a">
+  <meta name="description" content="AI GF – dein persönliches KI-Charakterstudio">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>AI GF</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">♡</div>
+      <div><div class="brand">AI GF</div><div class="tagline">YOUR PERSONAL AI STUDIO</div></div>
+      <span class="adult-pill">18+ DEMO</span>
+    </header>
+
+    <nav class="tabs" aria-label="Hauptnavigation">
+      <button class="tab active" data-tab="studio">Studio</button>
+      <button class="tab" data-tab="character">Charakter</button>
+      <button class="tab" data-tab="create">Erstellen</button>
+      <button class="tab" data-tab="chat">Chat</button>
+    </nav>
+
+    <main>
+      <section id="studio" class="view active">
+        <div class="hero">
+          <div class="eyebrow">DEIN KREATIVER BEGLEITER</div>
+          <h1>Deine Idee.<br><span>Dein Charakter.</span></h1>
+          <p>Erstelle eine fiktive, volljährige KI-Figur und nutze sie als Grundlage für deine kreativen Projekte.</p>
+          <button class="primary" data-goto="character">Charakter gestalten <span>→</span></button>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">DEIN WORKSPACE</div><h2>Deine Werkzeuge</h2></div></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-goto="character"><span class="tool-icon">✦</span><b>Charakterstudio</b><small>Aussehen & Persönlichkeit</small></button>
+          <button class="tool-card" data-goto="create"><span class="tool-icon">▧</span><b>Bild & Video</b><small>Prompts vorbereiten</small></button>
+          <button class="tool-card" data-goto="chat"><span class="tool-icon">♡</span><b>KI-Chat</b><small>Chat-Demo & Gedächtnis</small></button>
+          <button class="tool-card" data-goto="character"><span class="tool-icon">◎</span><b>Referenzbilder</b><small>Bis zu 5 Fotos hinzufügen</small></button>
+        </div>
+        <div class="notice"><b>Prototyp 0.1</b><span>Deine Charakterdaten und Chat-Demo bleiben lokal in diesem Browser. Externe KI-Generierung ist noch nicht verbunden.</span></div>
+      </section>
+
+      <section id="character" class="view">
+        <div class="eyebrow">CHARACTER BUILDER</div><h1>Charakter <span>gestalten</span></h1>
+        <p class="muted">Lege eine fiktive, eindeutig erwachsene Figur an. Die Referenzbilder müssen dir gehören oder mit Einwilligung bereitgestellt worden sein.</p>
+        <div class="panel">
+          <label for="charName">Name</label><input id="charName" maxlength="32" placeholder="z. B. Luna">
+          <div class="two-col">
+            <div><label for="charAge">Alter</label><select id="charAge"><option>21</option><option selected>25</option><option>28</option><option>30</option><option>35</option><option>40</option></select></div>
+            <div><label for="charStyle">Stil</label><select id="charStyle"><option>Fotorealistisch</option><option>Anime</option><option>Illustration</option></select></div>
+          </div>
+          <label for="hair">Haarfarbe</label><select id="hair"><option>Brünett</option><option>Blond</option><option>Schwarz</option><option>Rot</option><option>Frei beschreibbar</option></select>
+          <label for="personality">Persönlichkeit</label><select id="personality"><option>Liebevoll und verspielt</option><option>Selbstbewusst und frech</option><option>Romantisch und ruhig</option><option>Humorvoll und temperamentvoll</option><option>Individuell</option></select>
+          <label for="description">Weitere Merkmale</label><textarea id="description" rows="3" placeholder="Beschreibe Kleidung, Stil, Hintergrund, Interessen ..."></textarea>
+          <div class="divider"></div>
+          <div class="row-between"><div><h3>Referenzbilder</h3><p class="muted tiny">Bis zu 5 Bilder zur visuellen Orientierung.</p></div><span class="count" id="photoCount">0 / 5</span></div>
+          <label class="upload-box" for="referenceFiles"><span class="upload-symbol">＋</span><b>Fotos auswählen</b><small>JPG, PNG oder WebP · maximal 5</small></label>
+          <input id="referenceFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <div id="previewGrid" class="preview-grid"></div>
+          <label class="consent"><input type="checkbox" id="consent"> Ich bestätige, dass ich die Rechte bzw. Einwilligung für alle hochgeladenen Bilder habe. Ich lade keine Bilder für nicht einvernehmliche intime Darstellungen hoch.</label>
+          <button class="primary full" id="saveCharacter">Charakter lokal speichern</button>
+          <p class="tiny muted" id="saveStatus" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="create" class="view">
+        <div class="eyebrow">CREATIVE STUDIO</div><h1>Bild & Video <span>planen</span></h1>
+        <p class="muted">Bereite individuelle Bild- und Videoaufträge vor. Die Generierung wird später über einen geeigneten Anbieter angebunden.</p>
+        <div class="panel">
+          <label for="mediaType">Was möchtest du erstellen?</label><select id="mediaType"><option>Bild</option><option>Video</option></select>
+          <label for="mediaStyle">Darstellungsstil</label><select id="mediaStyle"><option>Fotorealistisch</option><option>Anime</option><option>Illustration</option></select>
+          <label for="scenePrompt">Deine Wünsche / Prompt</label><textarea id="scenePrompt" rows="5" placeholder="Beschreibe Motiv, Kleidung, Pose, Umgebung, Licht, Kameraperspektive und Stimmung ..."></textarea>
+          <label class="consent"><input type="checkbox" id="fictionalConfirm"> Die dargestellte Figur ist fiktiv und eindeutig erwachsen. Referenzpersonen haben der Verwendung zugestimmt.</label>
+          <button class="primary full" id="preparePrompt">Auftrag vorbereiten</button>
+          <div id="promptResult" class="result hidden"></div>
+        </div>
+        <div class="notice"><b>Warum noch keine Bilder/Videos?</b><span>Für echte Generierung braucht es einen externen KI-Dienst, API-Schlüssel und meist ein nutzungsabhängiges Guthaben. Geheimschlüssel dürfen niemals im Browsercode liegen.</span></div>
+      </section>
+
+      <section id="chat" class="view">
+        <div class="eyebrow">COMPANION CHAT</div><h1>Dein <span>Chat</span></h1>
+        <div class="chat-profile"><div class="avatar">♡</div><div><b id="chatName">Deine KI-Figur</b><small>Lokale Demo · keine echte KI-Verbindung</small></div></div>
+        <div id="chatMessages" class="chat-messages"><div class="bubble bot">Hallo! Schön, dass du da bist. Erzähl mir, was dich heute beschäftigt. ♡</div></div>
+        <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Nachricht schreiben ..." autocomplete="off"><button class="send" aria-label="Senden">➤</button></form>
+        <div class="row-between memory-row"><label class="consent"><input id="memoryToggle" type="checkbox" checked> Gesprächsverlauf lokal merken</label><button class="text-button" id="clearChat">Chat löschen</button></div>
+        <p class="tiny muted">Demo-Antworten sind fest vorgegeben. Für echte Dialoge wird später ein KI-Backend benötigt.</p>
+      </section>
+    </main>
+    <footer>AI GF · Konzept-Prototyp · 18+ · <span id="installHint">Zum Starten zum Home-Bildschirm hinzufügen</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
